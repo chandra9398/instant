@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareerPilot Access</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f3f5f9;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    width: 420px;
+    padding: 35px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.07);
+}
+
+h2 {
+    color: #172b4d;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #6b7280;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.repo-link {
+    display: block;
+    padding: 14px;
+    background: #f1f5f9;
+    color: #2563eb;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    margin-bottom: 25px;
+    word-break: break-all;
+}
+
+.repo-link:hover {
+    background: #e5edff;
+}
+
+label {
+    display: block;
+    margin-bottom: 9px;
+    color: #374151;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.key-box {
+    display: flex;
+    gap: 8px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #2563eb;
+}
+
+button {
+    padding: 12px 17px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+#message {
+    margin-top: 15px;
+    font-size: 13px;
+    color: #15803d;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>CareerPilot</h2>
+    <p class="subtitle">Jobs Apply Dashboard · Project Access</p>
+
+    <a class="repo-link"
+       href="https://github.com/chandra9398/CareerPilot"
+       target="_blank">
+       🔗 Open CareerPilot GitHub Repository ↗
+    </a>
+
+    <label for="apiKey">API Key</label>
+
+    <div class="key-box">
+        <input
+            type="password"
+            id="apiKey"
+            value="AQ.Ab8RN6LLY79sUpQ5iJPIeXzcIcMCxZG0EnnVWLeYK2Nb3QWcIw"
+            readonly
+        >
+
+        <button onclick="copyAPIKey()">Copy</button>
+    </div>
+
+    <p id="message"></p>
+
+</div>
+
+<script>
+function copyAPIKey() {
+
+    const key = document.getElementById("apiKey").value;
+    const message = document.getElementById("message");
+
+    navigator.clipboard.writeText(key)
+        .then(() => {
+            message.innerText = "✓ API Key copied successfully!";
+        })
+        .catch(() => {
+            message.innerText = "Unable to copy. Use HTTPS or localhost.";
+        });
+}
+</script>
+
+</body>
+</html>
